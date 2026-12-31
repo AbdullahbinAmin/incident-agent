@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>incident-agent — Agent-Discoverable Production Incidents</title>
+<meta name="description" content="Agent-discoverable production-incident knowledge base by Abdullah Bin Amin. Symptom, likely cause, and first checks for real DevOps incident patterns.">
+<link rel="alternate" type="application/json" href=".well-known/agent.json" title="Agent discovery manifest">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1a1a2e;background:#fafafa}
+h1{margin-bottom:.2rem} .sub{color:#555;margin-top:0}
+.card{background:#fff;border:1px solid #e2e2ea;border-radius:10px;padding:1rem 1.2rem;margin:1rem 0}
+.card h3{margin:.2rem 0}.tag{display:inline-block;background:#eef;color:#334;border-radius:6px;padding:.05rem .5rem;font-size:.8rem;margin-right:.4rem}
+code{background:#f0f0f5;padding:.1rem .35rem;border-radius:5px}
+input{width:100%;padding:.7rem;font-size:1rem;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+a{color:#2456c8} footer{color:#777;font-size:.9rem;margin-top:2rem}
+</style>
+</head>
+<body>
+<h1>incident-agent</h1>
+<p class="sub">An agent-discoverable production-incident knowledge base by
+<a href="https://abdullahbinamin.dev">Abdullah Bin Amin</a> — DevOps Engineer, Lahore.
+Built for the Open Agentic Web Challenge.</p>
+
+<p>AI agents: start at <a href=".well-known/agent.json"><code>/.well-known/agent.json</code></a>.
+The full catalogue is <a href="api/incidents.json"><code>/api/incidents.json</code></a>,
+one incident is <code>/api/incidents/{id}.json</code> (e.g.
+<a href="api/incidents/006.json">006</a>), and keyword lookup is
+<a href="api/search-index.json"><code>/api/search-index.json</code></a>.
+Humans: search below.</p>
+
+<h2>Ask the agent</h2>
+<p>Describe a symptom. The browser runtime loads
+<a href="agent-manifest.json"><code>agent-manifest.json</code></a> and the
+<a href="incident-agent.network.json">network definition</a>, then the front
+agent (<code>incident_guide</code>) routes your question to catalogue search —
+right here in your browser, no server and no API key.</p>
+<form id="agent-form">
+<input id="agent-q" type="text" placeholder="e.g. database rejecting connections during a traffic spike">
+<button type="submit" style="margin-top:.5rem;padding:.6rem 1.2rem;font-size:1rem;border-radius:8px;border:0;background:#2456c8;color:#fff;cursor:pointer">Ask incident_guide</button>
+</form>
+<div id="agent-out" style="margin:1rem 0"></div>
+
+<h2>Browse / search the catalogue</h2>
+<input id="q" type="search" placeholder="Search incidents — try: connections, alarm, disk, ImagePullBackOff">
+<div id="results"></div>
+<script src="runtime.js"></script>
+
+<script>
+let DATA=[];
+fetch('api/incidents.json').then(r=>r.json()).then(d=>{DATA=d.incidents;render(DATA);});
+function render(list){
+  document.getElementById('results').innerHTML = list.length ? list.map(i=>
+   `<div class="card"><span class="tag">#${i.id}</span><h3>${i.title}</h3>
+    <p><strong>Symptom:</strong> ${i.symptom}</p>
+    <p><strong>Likely cause:</strong> ${i.likely_cause}</p>
+    <p><strong>First checks:</strong></p><ul>${i.first_checks.map(c=>`<li>${c}</li>`).join('')}</ul>
+    <p><a href="${i.source}">Full article</a> · <a href="api/incidents/${i.id}.json">JSON</a></p></div>`).join('')
+   : '<p>No incident matches. Try another keyword.</p>';
+}
+document.getElementById('q').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  render(q?DATA.filter(i=>(i.title+' '+i.symptom+' '+i.likely_cause).toLowerCase().includes(q)):DATA);
+});
+</script>
+<footer>Source: <a href="https://github.com/AbdullahbinAmin/incident-agent">github.com/AbdullahbinAmin/incident-agent</a>
+· Linux for DevOps lessons: <a href="https://www.youtube.com/@AAA-Tech-1">AAA Tech on YouTube</a></footer>
+</body>
+</html>

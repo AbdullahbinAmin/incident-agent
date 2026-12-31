@@ -1,0 +1,12 @@
+{
+  "id": "007",
+  "title": "Traffic Doubled. No New Instances Launched.",
+  "symptom": "Traffic spikes, latency rises, Auto Scaling group does not scale out.",
+  "likely_cause": "Scaling on CPU instead of demand; desired vs in-service gap, suspended processes, or long alarm periods.",
+  "first_checks": [
+    "Desired capacity vs in-service count",
+    "Suspended ASG processes (Launch/AlarmNotification)",
+    "Alarm metric and period vs the traffic shape"
+  ],
+  "source": "https://abdullahbinamin.hashnode.dev/production-incident-007-traffic-doubled-no-new-instances-launched"
+}

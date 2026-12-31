@@ -1,0 +1,12 @@
+{
+  "id": "005",
+  "title": "The Image Existed. The Pods Could Not Pull It.",
+  "symptom": "ImagePullBackOff even though the image is in the registry.",
+  "likely_cause": "ECR auth/tag mistake; kubelet pulls with the node role, not pod IRSA. Read Events: 403 vs 404 vs manifest unknown.",
+  "first_checks": [
+    "kubectl describe pod \u2014 read the exact Events error",
+    "Node IAM role ECR permissions",
+    "Exact tag/digest exists in the repository"
+  ],
+  "source": "https://abdullahbinamin.hashnode.dev/production-incident-005-the-image-existed-the-pods-could-not-pull-it"
+}

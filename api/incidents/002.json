@@ -1,0 +1,12 @@
+{
+  "id": "002",
+  "title": "The Deployment Succeeded. Users Still Saw the Old Version",
+  "symptom": "Deploy reports success but users keep seeing the previous release.",
+  "likely_cause": "Mutable 'latest' tag: running tasks still hold the old image digest.",
+  "first_checks": [
+    "Compare running task image digest vs registry digest",
+    "Pin immutable tags/digests in task definitions",
+    "Force a new deployment after tag changes"
+  ],
+  "source": "https://abdullahbinamin.hashnode.dev/production-incident-002-the-deployment-succeeded-users-still-saw-the-old-version"
+}

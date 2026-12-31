@@ -1,0 +1,89 @@
+{
+  "count": 7,
+  "incidents": [
+    {
+      "id": "001",
+      "title": "Disk 100% Full, Writes Failing, CPU Normal",
+      "symptom": "Writes fail and services error while CPU looks calm; disk at 100%.",
+      "likely_cause": "A volume filled by logs, images, or data growth; CPU was never the constraint.",
+      "first_checks": [
+        "df -h and inode check (df -i)",
+        "Largest directories on the full mount",
+        "Log rotation and image/cache pruning"
+      ],
+      "source": "https://abdullahbinamin.hashnode.dev/production-incident-001-disk-100-full-writes-failing-cpu-normal"
+    },
+    {
+      "id": "002",
+      "title": "The Deployment Succeeded. Users Still Saw the Old Version",
+      "symptom": "Deploy reports success but users keep seeing the previous release.",
+      "likely_cause": "Mutable 'latest' tag: running tasks still hold the old image digest.",
+      "first_checks": [
+        "Compare running task image digest vs registry digest",
+        "Pin immutable tags/digests in task definitions",
+        "Force a new deployment after tag changes"
+      ],
+      "source": "https://abdullahbinamin.hashnode.dev/production-incident-002-the-deployment-succeeded-users-still-saw-the-old-version"
+    },
+    {
+      "id": "003",
+      "title": "The EC2 Instance Was Running. Nobody Could Reach It.",
+      "symptom": "Instance shows running but connections time out.",
+      "likely_cause": "Network path, not the instance: security group, NACL, route, or public IP/DNS.",
+      "first_checks": [
+        "Security group inbound rules for the port",
+        "Subnet route table and NACL",
+        "Instance status checks and system log"
+      ],
+      "source": "https://abdullahbinamin.hashnode.dev/production-incident-003-the-ec2-instance-was-running-nobody-could-reach-it"
+    },
+    {
+      "id": "004",
+      "title": "The Config Change Was Small. The Pods Never Came Back.",
+      "symptom": "Pods enter CrashLoopBackOff right after a ConfigMap/Secret change.",
+      "likely_cause": "A bad config value or missing key crashes the app at startup.",
+      "first_checks": [
+        "kubectl logs --previous on a crashing pod",
+        "Diff the ConfigMap/Secret against the last working version",
+        "Roll back config before debugging code"
+      ],
+      "source": "https://abdullahbinamin.hashnode.dev/production-incident-004-the-config-change-was-small-the-pods-never-came-back"
+    },
+    {
+      "id": "005",
+      "title": "The Image Existed. The Pods Could Not Pull It.",
+      "symptom": "ImagePullBackOff even though the image is in the registry.",
+      "likely_cause": "ECR auth/tag mistake; kubelet pulls with the node role, not pod IRSA. Read Events: 403 vs 404 vs manifest unknown.",
+      "first_checks": [
+        "kubectl describe pod \u2014 read the exact Events error",
+        "Node IAM role ECR permissions",
+        "Exact tag/digest exists in the repository"
+      ],
+      "source": "https://abdullahbinamin.hashnode.dev/production-incident-005-the-image-existed-the-pods-could-not-pull-it"
+    },
+    {
+      "id": "006",
+      "title": "The Database Was Healthy. There Were No Connections Left.",
+      "symptom": "RDS rejects connections during a traffic spike while CPU looks fine.",
+      "likely_cause": "Connection exhaustion: replicas x workers x pool size multiplies behind autoscaling.",
+      "first_checks": [
+        "pg_stat_activity grouped by state",
+        "Pool math: replicas x workers x pool vs max_connections",
+        "Connection pooling / RDS Proxy before raising max_connections"
+      ],
+      "source": "https://abdullahbinamin.hashnode.dev/production-incident-006-the-database-was-healthy-there-were-no-connections-left"
+    },
+    {
+      "id": "007",
+      "title": "Traffic Doubled. No New Instances Launched.",
+      "symptom": "Traffic spikes, latency rises, Auto Scaling group does not scale out.",
+      "likely_cause": "Scaling on CPU instead of demand; desired vs in-service gap, suspended processes, or long alarm periods.",
+      "first_checks": [
+        "Desired capacity vs in-service count",
+        "Suspended ASG processes (Launch/AlarmNotification)",
+        "Alarm metric and period vs the traffic shape"
+      ],
+      "source": "https://abdullahbinamin.hashnode.dev/production-incident-007-traffic-doubled-no-new-instances-launched"
+    }
+  ]
+}

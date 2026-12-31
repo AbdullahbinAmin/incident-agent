@@ -1,0 +1,12 @@
+{
+  "id": "006",
+  "title": "The Database Was Healthy. There Were No Connections Left.",
+  "symptom": "RDS rejects connections during a traffic spike while CPU looks fine.",
+  "likely_cause": "Connection exhaustion: replicas x workers x pool size multiplies behind autoscaling.",
+  "first_checks": [
+    "pg_stat_activity grouped by state",
+    "Pool math: replicas x workers x pool vs max_connections",
+    "Connection pooling / RDS Proxy before raising max_connections"
+  ],
+  "source": "https://abdullahbinamin.hashnode.dev/production-incident-006-the-database-was-healthy-there-were-no-connections-left"
+}

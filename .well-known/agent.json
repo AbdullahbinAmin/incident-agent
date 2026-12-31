@@ -1,0 +1,35 @@
+{
+  "name": "incident-agent",
+  "version": "0.2.0",
+  "description": "Agent-discoverable production-incident knowledge base by Abdullah Bin Amin. Query real DevOps incident patterns: symptom, likely cause, and first checks.",
+  "author": "Abdullah Bin Amin",
+  "website": "https://abdullahbinamin.dev",
+  "homepage": "https://abdullahbinamin.github.io/incident-agent/",
+  "repository": "https://github.com/AbdullahbinAmin/incident-agent",
+  "capabilities": [
+    {
+      "name": "list_incidents",
+      "method": "GET",
+      "url": "https://abdullahbinamin.github.io/incident-agent/api/incidents.json",
+      "description": "List all incident patterns (JSON)"
+    },
+    {
+      "name": "get_incident",
+      "method": "GET",
+      "url": "https://abdullahbinamin.github.io/incident-agent/api/incidents/{id}.json",
+      "description": "One incident by id, e.g. 006"
+    },
+    {
+      "name": "search_index",
+      "method": "GET",
+      "url": "https://abdullahbinamin.github.io/incident-agent/api/search-index.json",
+      "description": "Keyword index: map of keyword to incident ids, for agent-side search"
+    },
+    {
+      "name": "search_page",
+      "method": "GET",
+      "url": "https://abdullahbinamin.github.io/incident-agent/search.html?q={keyword}",
+      "description": "Human keyword search page (client-side)"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "name": "incident-agent",
+    "description": "Production-incident knowledge network. The front agent routes a symptom description to catalogue search and returns likely cause plus first checks, grounded only in the published incident catalogue."
+  },
+  "tools": [
+    {
+      "name": "incident_guide",
+      "function": {
+        "description": "Front agent: understand a production-incident symptom and delegate to catalogue search."
+      },
+      "instructions": "You are incident_guide. Given a symptom description, delegate to incident_search with the key terms. Answer only from returned catalogue entries: state the matching incident, its likely cause, and its first checks, and link the source article. If nothing matches, say so plainly; never invent an incident.",
+      "tools": [
+        "incident_search",
+        "incident_catalogue"
+      ]
+    },
+    {
+      "name": "incident_search",
+      "function": {
+        "description": "Keyword search over the incident catalogue (title, symptom, likely cause).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Keywords from the symptom, e.g. 'connections' or 'alarm'"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      "instructions": "Match the query against https://abdullahbinamin.github.io/incident-agent/api/search-index.json and return matching incident ids with their JSON URLs under https://abdullahbinamin.github.io/incident-agent/api/incidents/{id}.json .",
+      "tools": []
+    },
+    {
+      "name": "incident_catalogue",
+      "function": {
+        "description": "List every incident in the catalogue.",
+        "parameters": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "instructions": "Fetch https://abdullahbinamin.github.io/incident-agent/api/incidents.json and summarise each incident in one line.",
+      "tools": []
+    }
+  ]
+}

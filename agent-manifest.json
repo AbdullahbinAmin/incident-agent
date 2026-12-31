@@ -1,0 +1,23 @@
+{
+  "name": "incident-agent-site",
+  "description": "Agent-discoverable production-incident knowledge base by Abdullah Bin Amin.",
+  "networks": [
+    {
+      "name": "incident-agent",
+      "front_man": "incident_guide",
+      "hocon": "incident-agent.network.json",
+      "description": "Answers production-incident questions from a published incident catalogue: symptom, likely cause, first checks."
+    }
+  ],
+  "peer_policy": {
+    "allow_peer_contact": true,
+    "consent": "explicit"
+  },
+  "deployment": {
+    "hosting": "GitHub Pages",
+    "base_url": "https://abdullahbinamin.github.io/incident-agent/"
+  },
+  "discovery": {
+    "agent_json": ".well-known/agent.json"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "001",
+  "title": "Disk 100% Full, Writes Failing, CPU Normal",
+  "symptom": "Writes fail and services error while CPU looks calm; disk at 100%.",
+  "likely_cause": "A volume filled by logs, images, or data growth; CPU was never the constraint.",
+  "first_checks": [
+    "df -h and inode check (df -i)",
+    "Largest directories on the full mount",
+    "Log rotation and image/cache pruning"
+  ],
+  "source": "https://abdullahbinamin.hashnode.dev/production-incident-001-disk-100-full-writes-failing-cpu-normal"
+}

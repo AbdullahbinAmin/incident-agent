@@ -1,0 +1,12 @@
+{
+  "id": "003",
+  "title": "The EC2 Instance Was Running. Nobody Could Reach It.",
+  "symptom": "Instance shows running but connections time out.",
+  "likely_cause": "Network path, not the instance: security group, NACL, route, or public IP/DNS.",
+  "first_checks": [
+    "Security group inbound rules for the port",
+    "Subnet route table and NACL",
+    "Instance status checks and system log"
+  ],
+  "source": "https://abdullahbinamin.hashnode.dev/production-incident-003-the-ec2-instance-was-running-nobody-could-reach-it"
+}

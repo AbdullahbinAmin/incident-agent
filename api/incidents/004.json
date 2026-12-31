@@ -1,0 +1,12 @@
+{
+  "id": "004",
+  "title": "The Config Change Was Small. The Pods Never Came Back.",
+  "symptom": "Pods enter CrashLoopBackOff right after a ConfigMap/Secret change.",
+  "likely_cause": "A bad config value or missing key crashes the app at startup.",
+  "first_checks": [
+    "kubectl logs --previous on a crashing pod",
+    "Diff the ConfigMap/Secret against the last working version",
+    "Roll back config before debugging code"
+  ],
+  "source": "https://abdullahbinamin.hashnode.dev/production-incident-004-the-config-change-was-small-the-pods-never-came-back"
+}
